@@ -22,10 +22,11 @@ uv pip install "quafu-sdk[qiskit]"
 uv pip install quafu-for-ai
 quafu-mcp --list-tools
 
-# 3. Skill plugins
+# 3. Skill plugins & agent installs
 claude plugin install quafu --marketplace QUAFU-Quantum/quafu-for-ai
 codex plugin marketplace add QUAFU-Quantum/quafu-for-ai && codex plugin add quafu@quafu
-npx skills add QUAFU-Quantum/quafu-for-ai -g -a opencode -y
+npx skills add QUAFU-Quantum/quafu-for-ai -g -y    # Qwen Code / Kimi Code / OpenCode / Mimo Code
+# WorkBuddy desktop: upload dist/workbuddy/quafu.zip under Skills -> Add Skill -> Upload
 ```
 
 See [docs/CLI.md](docs/CLI.md), [docs/MCP.md](docs/MCP.md), and [docs/TEAM_WORKFLOW.md](docs/TEAM_WORKFLOW.md) for full configuration and team governance details.

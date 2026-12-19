@@ -21,7 +21,10 @@
 |---|---|
 | Claude Code | `claude plugin install quafu --marketplace QUAFU-Quantum/quafu-for-ai` |
 | Codex | `codex plugin marketplace add QUAFU-Quantum/quafu-for-ai && codex plugin add quafu@quafu` |
+| Qwen Code | `npm i -g @qwen-code/qwen-code && npx skills add QUAFU-Quantum/quafu-for-ai -g -y`（或复制 `skills/quafu/` 到 `~/.agents/skills/quafu`） |
+| Kimi Code | `npx skills add QUAFU-Quantum/quafu-for-ai -g -y`（放入 `~/.agents/skills/quafu` 或 `~/.config/agents/skills/quafu`） |
 | OpenCode / Mimo Code | `npx skills add QUAFU-Quantum/quafu-for-ai -g -a opencode -y` |
+| WorkBuddy（桌面客户端） | 客户端「技能 → 添加技能 → 上传技能」导入 Release 附件或本地生成的 `dist/workbuddy/quafu.zip` |
 
 手动安装：把本仓库的 `skills/quafu/` 复制到 `~/.claude/skills/` 或 `~/.agents/skills/`。
 
