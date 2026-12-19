@@ -111,11 +111,20 @@ def _fake_quafu_module():
 
 
 def test_secret_redaction():
-    raw = "Authorization: Bearer supersecret999\nQUAFU_API_KEY=qf_AbCdEf123456\ncode=abcdefgh12345678#xyz9876543210"
+    raw = (
+        "Authorization: Bearer supersecret999\n"
+        "QUAFU_API_KEY=qf_AbCdEf123456\n"
+        "code=abcdefgh12345678#xyz9876543210\n"
+        "callback http://127.0.0.1:8123/callback?code=oauthSecretCode99&state=xyzState11\n"
+        "debug header Cookie: session=secretCookieVal; theme=dark"
+    )
     scrubbed = redact_text(raw)
     assert "supersecret999" not in scrubbed
     assert "qf_AbCdEf123456" not in scrubbed
     assert "abcdefgh12345678#xyz9876543210" not in scrubbed
+    assert "oauthSecretCode99" not in scrubbed
+    assert "xyzState11" not in scrubbed
+    assert "secretCookieVal" not in scrubbed
     val = redact_value({"api_key": "qf_1234567890", "nested": ["Bearer abcdef123456"]})
     assert val["api_key"] == "[REDACTED]"
     assert "abcdef123456" not in val["nested"][0]
@@ -213,3 +222,8 @@ def test_real_sdk_parity_when_new_sdk_installed():
 
     report = check_parity.check_parity()
     assert report["ok"], json.dumps(report, ensure_ascii=False, indent=2)
+
+    # Verify quafu_algorithm_run does not inject invalid top-level 'timeout'
+    be = QuafuMCPBackend(MCPServerConfig(max_wait_seconds=60), quafu_module=quafu)
+    res = be.call_tool("quafu_algorithm_run", {"name": "deutsch", "params": {"f0": 0, "f1": 1, "timeout": 999}})
+    assert res["error"]["code"] != "invalid_params" if not res["ok"] else True

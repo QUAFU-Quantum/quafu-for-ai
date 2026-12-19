@@ -44,7 +44,7 @@ ISSUE_CREATE_SCHEMA: dict[str, Any] = {
     "additionalProperties": False,
 }
 
-WAIT_OPS = frozenset({"job.wait", "job.results", "job.table", "ising.solve", "qubo.solve", "algorithm.run"})
+WAIT_OPS = frozenset({"job.wait", "job.results", "job.table", "ising.solve", "qubo.solve"})
 
 
 @dataclass
@@ -207,11 +207,17 @@ class QuafuMCPBackend:
 
         op_id = by_tool[name]
         # Bound wait timeouts so MCP calls never hang indefinitely
+        cap_s = max(1, int(self.config.max_wait_seconds))
         if op_id in WAIT_OPS:
-            cap_s = max(1, int(self.config.max_wait_seconds))
             req_timeout = args.get("timeout")
             if req_timeout is None or (isinstance(req_timeout, (int, float)) and req_timeout > cap_s):
                 args["timeout"] = cap_s
+        elif op_id == "algorithm.run" and isinstance(args.get("params"), dict):
+            alg_params = dict(args["params"])
+            req_timeout = alg_params.get("timeout")
+            if isinstance(req_timeout, (int, float)) and req_timeout > cap_s:
+                alg_params["timeout"] = cap_s
+                args["params"] = alg_params
 
         ops = self._ops()
         kw: dict[str, Any] = {}

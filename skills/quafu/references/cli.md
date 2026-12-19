@@ -32,8 +32,8 @@ quafu config set language zh|en
 ```bash
 quafu --json devices [--paradigm gate|ising]
 quafu --json device <TARGET> [--topology] [--limits]
-quafu --json calibration <CALIBRATION_ID>
-quafu --json calibration --target <CHIP>
+quafu --json calibration --calibration-id <CALIBRATION_ID>
+quafu --json calibration <CHIP>
 quafu --json stats [--days 30]
 ```
 

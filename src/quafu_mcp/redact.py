@@ -9,8 +9,13 @@ _PATTERNS = (
     (re.compile(r"\b(qf)_[A-Za-z0-9_\-]{6,}\b"), r"\1_[REDACTED]"),
     # Bearer / OAuth tokens
     (re.compile(r"(?i)\b(bearer\s+)[A-Za-z0-9._\-+/=]{8,}"), r"\1[REDACTED]"),
-    # Authorization / Cookie headers
-    (re.compile(r"(?im)^(\s*(?:authorization|cookie|set-cookie|x-api-key)\s*:\s*).+$"), r"\1[REDACTED]"),
+    # Authorization / Cookie / X-Api-Key headers (line-start or inline)
+    (re.compile(r"(?i)\b((?:authorization|cookie|set-cookie|x-api-key)\s*:\s*)[^\r\n]+"), r"\1[REDACTED]"),
+    # OAuth / query-string credentials (e.g. callback ?code=...&state=...)
+    (
+        re.compile(r"(?i)([?&](?:code|state|token|access_token|refresh_token|api_key|apikey|session)=)[^&\s\"']+"),
+        r"\1[REDACTED]",
+    ),
     # Explicit env assignments for secrets
     (
         re.compile(r"(?i)\b((?:QUAFU_API_KEY|API_KEY|ACCESS_TOKEN|REFRESH_TOKEN|GH_TOKEN|GITHUB_TOKEN)\s*=\s*)[^\s\"']+"),
