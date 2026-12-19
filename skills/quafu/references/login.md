@@ -4,11 +4,15 @@ QUAFU SDK 有两种身份：**网页登录**（个人电脑，90 天有效，到
 
 ## 网页登录是怎么完成的
 
-`python -m quafu login` 启动后：
+`quafu login`（或 `python -m quafu login`）启动后：
 
 1. 在本机开一个只听 127.0.0.1 的临时端口，生成一个授权链接（PKCE，链接里不含任何秘密）；
 2. 尝试用默认浏览器打开链接（WSL 里用 Windows 的默认浏览器）；
 3. 用户在网页上登录、点「授权」后，浏览器跳回那个本机端口，SDK 换到令牌、存进 `~/.quafu-sdk/credentials.json`（目录 0700、文件 0600），命令结束并打印「已登录」。
+
+> **WorkBuddy 等受限沙箱环境**：若沙箱禁止写入用户主目录 `~/.quafu-sdk/`，请将环境变量 `QUAFU_CONFIG_DIR` 指向当前已授权工作区内的专用目录（例如 `$PWD/.quafu-sdk`），再运行 `quafu login` 或 `quafu kb`。
+
+> **API Key 入口**：登录 `https://quafu.com.cn` → 点击右上角「个人中心 → API Key」新建或管理密钥，切勿把密钥发进聊天窗口。
 
 在 agent 的命令行里（不是交互终端）运行时，SDK 只等浏览器跳回，不读键盘输入，所以放后台跑没问题；最长等 1 小时。
 

@@ -29,10 +29,11 @@ QUAFU（<https://quafu.com.cn>）是北京量子信息科学研究院的量子�
   # 算法库（quafu-algorithms，含 VQE/QAOA/QCBM/VQC/量子核等 9 个算法）安装见 references/algorithms-lib.md
   ```
 - **防旧包冲突**：若报「另一个包占用了 quafu 名字」，立刻新建干净虚拟环境，不要在脏环境里来回卸载。
-- **登录**：先查 `quafu whoami --json`（或 MCP `quafu_whoami`）。未登录时：
+- **登录**：先查 `quafu whoami`（已登录时 `quafu whoami --json` 返回结构化身份；未登录时退出码 1 并打印登录指引，不要当成 JSON 解析）。未登录时：
   - 本机有浏览器：后台运行 `quafu login`，请用户在浏览器完成网页授权（90 天有效，游客不可授权）；
   - SSH / 容器 / 远程终端：请用户在自己的终端执行 `quafu login` 并粘贴授权码到该终端；
-  - 服务器 / CI / 无头环境：请用户自行设置 `QUAFU_API_KEY`（`qf_` 开头）。
+  - 服务器 / CI / 无头环境：请用户登录 `https://quafu.com.cn` → 右上角「个人中心 → API Key」创建密钥（`qf_` 开头），自行设到环境变量 `QUAFU_API_KEY`；
+  - **WorkBuddy 等桌面沙箱环境**：若无权写入 `~/.quafu-sdk/`，先在命令前将 `QUAFU_CONFIG_DIR` 设为当前已授权工作区内的目录（如 `QUAFU_CONFIG_DIR="$PWD/.quafu-sdk"`），并提醒用户该目录仅限本人可读。
 - **铁律**：绝不让用户把 API Key、OAuth 令牌、授权码发进对话，绝不写入代码、日志、网页或 GitHub Issue。登录细节见 [references/login.md](references/login.md)。
 
 ---
@@ -66,7 +67,7 @@ QUAFU（<https://quafu.com.cn>）是北京量子信息科学研究院的量子�
    - 需要预估真机噪声时，跑 `<chip>-sim`（按最新校准数据的带噪模拟）。
 3. **跨芯片对比再选真机**：
    - 跑 `quafu --json layout compare <chip1> <chip2> ... --qasm-file circuit.qasm`（或 `quafu_layout_compare`）。
-   - 自动避开：`offline`/`calibrating`/`maintenance` 芯片、排队极长芯片（除非用户指定）、以及**无可用双比特耦合器的芯片**（如 Dongling 仅适合单比特线路，双比特线路会被自动淘汰并给出原因）。
+   - 自动避开：`offline`/`calibrating`/`maintenance` 芯片、排队极长芯片（除非用户指定）、以及**当前可用双比特耦合器为 0 的芯片**（以实时 `layout compare` / `calibration` 为准，不写死芯片名；此类芯片仅适合单比特线路，双比特线路会被自动淘汰并给出原因）。
    - **非零物理比特编号**：像 `Xiang` 的物理编号是 `84–167` 而非 `0–83`；必须按 `calibration` 与 `layout recommend` 返回的真实物理编号映射，不要假设从 `0` 开始。
 4. **同芯片多组物理比特映射对比与重试**：
    - 跑 `quafu --json layout recommend <chip> --qasm-file circuit.qasm --top 3`（或 `quafu_layout_recommend`），它会结合 `metadata.coupling_map`、硬件校准（CZ/1q 保真度、T1/T2、读出保真度）与我方实测覆盖层（自动剔除 `measured` 中 `edge`/`fail` 耦合器、优先 `pass` 耦合器），给出多组候选物理子图（优先 0-SWAP 嵌入）与分项得分。

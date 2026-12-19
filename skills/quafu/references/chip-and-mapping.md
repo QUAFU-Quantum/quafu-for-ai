@@ -17,8 +17,8 @@
 
 ## 2. 必须避开的硬件陷阱
 
-1. **零可用双比特耦合器芯片（如 Dongling）**：
-   - `coupling_map` 为空或所有耦合器不可用时，**绝对不能视为全连通**；只能跑单比特线路（如 `qrng`、`rotation`）。含任何双比特门的线路会被 `layout recommend/compare` 自动淘汰并说明理由。
+1. **零可用双比特耦合器芯片（按实时校准判断）**：
+   - 某些芯片在特定校准周期下可能出现 `coupling_map` 为空或全部耦合器不可用（以实时 `device --topology` 与 `calibration` 为准，不写死某台芯片名）；此时**绝对不能视为全连通**，只能跑单比特线路（如 `qrng`、`rotation`），含任何双比特门的线路会被 `layout recommend/compare` 自动淘汰并说明理由。
 2. **非零物理比特编号（如 Xiang：`84–167`）**：
    - 芯片比特编号未必从 `0` 开始！例如 `Xiang` 共 84 个比特，物理编号为 `84` 到 `167`。
    - 调用 `quafu device Xiang --topology` 和 `quafu calibration --target Xiang` 读取真实物理 ID；传给 `qiskit transpile --initial-layout` 时必须使用真实物理 ID（如 `84,91`），导出物理 QASM 时寄存器宽度按最大物理编号 + 1（`qreg q[168]`），参与计算比特数仍按 `active` 上限校验。
