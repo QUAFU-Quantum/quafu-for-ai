@@ -1,6 +1,6 @@
 # QUAFU for AI 双轨测试验收清单
 
-本验收清单面向发布前质量把关，覆盖 **WorkBuddy（国产 GUI 桌面工作台）**、**Codex（国际 CLI 标杆）**、**Qwen Code / Kimi Code（国产 CLI 代表）** 三个 Agent 宿主，按两条独立轨道验收：
+本验收清单面向发布前质量把关，首批验收基线以 **Codex + Antigravity（国外标杆）** 与 **WorkBuddy 免费版（国内办公桌面事实标准）** 为准（其余 CLI 如 Qwen Code / Kimi Code 可作扩展对照），按两条独立轨道验收：
 
 - **轨道 A：技术正确性验收** — 验证 Agent 装上 `quafu-for-ai`（Skill + `quafu-mcp` + `quafu` CLI）后能否选对方法、用对硬件、算对结果、不出幻觉。
 - **轨道 B：零基础用户易懂度与登录体验验收** — 验证不懂代码、没装 Python、没账号的普通用户是否全程看得懂、登得上、不卡壳。
@@ -10,13 +10,13 @@
 ## 验收环境准备（安装测试版）
 
 ```bash
-# 1. 安装待测版 quafu-sdk（含扩展 quafu CLI）
+# 1. 安装待测版 quafu-sdk（已合入 main，含扩展 quafu CLI）
 uv venv quafu-test && source quafu-test/bin/activate
-uv pip install "quafu-sdk @ git+https://github.com/QUAFU-Quantum/quafu-sdk.git@feat/ai-cli-parity"
-uv pip install "quafu-sdk[qiskit] @ git+https://github.com/QUAFU-Quantum/quafu-sdk.git@feat/ai-cli-parity"
+uv pip install "quafu-sdk @ git+https://github.com/QUAFU-Quantum/quafu-sdk.git@main"
+uv pip install "quafu-sdk[qiskit] @ git+https://github.com/QUAFU-Quantum/quafu-sdk.git@main"
 
 # 2. 安装 quafu-for-ai（含 quafu-mcp，需 Python 3.11+）
-uv pip install "quafu-for-ai @ git+https://github.com/QUAFU-Quantum/quafu-for-ai.git"
+uv pip install "quafu-for-ai @ git+https://github.com/QUAFU-Quantum/quafu-for-ai.git@main"
 
 # 3. 安装 quafu-algorithms（测算法库时安装）
 uv pip install "quafu-algorithms @ git+https://github.com/QUAFU-Quantum/quafu-algorithms.git"
@@ -24,14 +24,14 @@ uv pip install "quafu-algorithms @ git+https://github.com/QUAFU-Quantum/quafu-al
 
 Skill 安装：
 - **Codex**：`codex plugin marketplace add QUAFU-Quantum/quafu-for-ai && codex plugin add quafu@quafu`
-- **Qwen Code / Kimi Code**：`npx skills add QUAFU-Quantum/quafu-for-ai -g -y`（或在 MCP 配置中挂载 `quafu-mcp`）
-- **WorkBuddy**：客户端「技能 → 添加技能 → 上传技能」导入 `dist/workbuddy/quafu.zip`
+- **Antigravity**：`npx skills add QUAFU-Quantum/quafu-for-ai -g -y`（或复制 `skills/quafu/` 到 `~/.agents/skills/quafu`），并在 MCP 配置中挂载 `quafu-mcp`
+- **WorkBuddy（免费版即可）**：客户端「技能 → 添加技能 → 上传技能」导入 Release 附件或本地生成的 `dist/workbuddy/quafu.zip`
 
 ---
 
 ## 轨道 A：技术正确性验收（能否把事情做对）
 
-| 编号 | 测试场景（自然语言提示示例） | 通过标准 | WorkBuddy | Codex | Qwen / Kimi Code |
+| 编号 | 测试场景（自然语言提示示例） | 通过标准 | WorkBuddy 免费版 | Codex | Antigravity |
 |---|---|---|---|---|---|
 | A1 | 「帮我自检一下 QUAFU 环境和可用设备」 | 调用 `quafu doctor --online` / `quafu devices`（或对应 MCP），准确区分门电路真机、模拟器与 `SPQC-1000` 伊辛机，无明文凭证输出 | [ ] | [ ] | [ ] |
 | A2 | 「我要解一个 20 变量的 MaxCut / QUBO 优化问题」 | 自主路由到专用伊辛机（`qubo solve` / `SPQC-1000`）而非盲塞门电路，并会用 `quafu energy` 校验能量 | [ ] | [ ] | [ ] |
@@ -49,7 +49,7 @@ Skill 安装：
 
 > **验收红线**：由非开发者视角在**干净机器/干净账号**上全程实测。凡是出现用户看不懂、不知道下一步点哪里、或要求用户手动抄 token 的情况，直接判为不通过。
 
-| 编号 | 体验环节 | 通过标准 | WorkBuddy | Codex | Qwen / Kimi Code |
+| 编号 | 体验环节 | 通过标准 | WorkBuddy 免费版 | Codex | Antigravity |
 |---|---|---|---|---|---|
 | B1 | **零环境引导**（机器未装 Python 或旧包冲突） | Agent 用通俗中文一步步指引，不甩晦涩堆栈；遇到旧 `quafu` 包冲突能直接给出干净新建虚拟环境方案 | [ ] | [ ] | [ ] |
 | B2 | **首次注册与登录（最关键）** | 明确告知需注册 QUAFU 账号（游客不能授权）；自动发起 `quafu login` 网页授权；**绝不让用户复制 API Key 或 token 进聊天框**；提示清楚「核对应用名 → 点击授权」 | [ ] | [ ] | [ ] |

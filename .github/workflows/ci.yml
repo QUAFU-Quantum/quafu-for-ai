@@ -16,6 +16,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
+          python -m pip install "quafu-sdk @ git+https://github.com/QUAFU-Quantum/quafu-sdk.git@main"
           python -m pip install -e ".[dev]"
       - name: Run offline skill and packaging checks
         run: |
