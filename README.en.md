@@ -1,33 +1,34 @@
-# QUAFU Skill: let an AI agent run your programs on a quantum computer
+# QUAFU for AI: Unified Skill, MCP Server, and CLI Hub
 
 [中文](README.md)
 
-An agent skill for Claude Code, Codex and OpenCode (including Mimo Code). Once installed, ask your agent something like "run a Bell-state experiment on a quantum computer" and it will:
+`QUAFU-Quantum/quafu-for-ai` (formerly `quafu-skill`) is the unified AI agent ecosystem repository for the [QUAFU Quantum Computing Cloud Platform](https://quafu.com.cn).
 
-1. help you sign up for the [QUAFU quantum computing cloud](https://quafu.com.cn) and log in by clicking "Authorize" in your browser — no tokens to copy;
-2. write the quantum circuit (10 built-in small algorithms that are verified to run on QUAFU, or a custom one);
-3. check it on the ideal simulator, then submit it to a noisy simulator or a superconducting quantum device;
-4. tell you roughly how long the device queue is, poll for the result with growing intervals, and resume from the job ID in a later session;
-5. compare the result with the ideal one in Python and explain noise and readout error in plain words;
-6. build a good-looking, interactive, offline HTML page of the result and open it in your browser.
+Driven by a single source of truth (`quafu-sdk`'s `capabilities.json` and shared `quafu.operations` layer), it guarantees 4-way parity across **Python SDK ↔ `quafu` CLI ↔ `quafu-mcp` ↔ `skills/quafu` Skill**:
 
-The skill's instructions are written in Chinese; agents read them fine and answer in the user's language.
+- **Agent Skill (`skills/quafu/`)**: Autonomous workflow for selecting quantum paradigms and algorithms (`quafu-sdk`, `quafu.qiskit`, `quafu-algorithms`, Ising/QUBO), comparing superconducting chips and physical qubit layouts (including non-zero physical indices such as `Xiang` `84–167` and zero-coupler devices such as `Dongling`), answering quantum computing questions from the public `quafu.com.cn` knowledge base, checking official docs, filing secret-scrubbed GitHub issues via `gh`, and generating offline interactive result pages.
+- **Official MCP Server (`src/quafu_mcp/`, `quafu-mcp`)**: Built on the official Python `mcp` 2.x SDK (stdio), dynamically registering all MCP tools, resources, and prompts directly from `quafu.capabilities()`.
+- **Official CLI Guide (`docs/CLI.md`)**: Points directly to `quafu-sdk`'s zero-dependency `quafu` CLI with machine-readable `--json` envelopes.
+- **Team Parity Workflow (`docs/TEAM_WORKFLOW.md` + `tools/check_parity.py`)**: Automated CI check enforcing that every new SDK or subpackage capability ships simultaneously across CLI, MCP, and Skill.
 
-## Install (one line each)
+## Installation
 
-| Agent | Command |
-|---|---|
-| Claude Code | `claude plugin install quafu --marketplace QUAFU-Quantum/quafu-skill` |
-| Codex | `codex plugin marketplace add QUAFU-Quantum/quafu-skill && codex plugin add quafu@quafu` |
-| OpenCode / Mimo Code | `npx skills add QUAFU-Quantum/quafu-skill -g -a opencode -y` |
+```bash
+# 1. SDK + full zero-dependency `quafu` CLI
+uv pip install quafu-sdk
+uv pip install "quafu-sdk[qiskit]"
 
-Or copy `skills/quafu/` into `~/.claude/skills/` (Claude Code) or `~/.agents/skills/` (Codex, OpenCode, Mimo Code). Use one method per agent to avoid duplicate skills.
+# 2. Official MCP Server (Python 3.11+)
+uv pip install quafu-for-ai
+quafu-mcp --list-tools
 
-Requirements: Python 3.9+ (the skill installs [`quafu-sdk`](https://github.com/QUAFU-Quantum/quafu-sdk)) and a QUAFU account.
+# 3. Skill plugins
+claude plugin install quafu --marketplace QUAFU-Quantum/quafu-for-ai
+codex plugin marketplace add QUAFU-Quantum/quafu-for-ai && codex plugin add quafu@quafu
+npx skills add QUAFU-Quantum/quafu-for-ai -g -a opencode -y
+```
 
-## Built-in algorithms
-
-Bell state, GHZ, quantum random numbers, single-qubit rotation sweep, Deutsch-Jozsa, Bernstein-Vazirani, Grover (2–3 qubits), teleportation (deferred measurement), VQE for H2, and QAOA max-cut on a 4-node ring. Measured results from 2026-10-16 (ideal simulator, noisy simulators and real devices) are in [skills/quafu/references/algorithms.md](skills/quafu/references/algorithms.md).
+See [docs/CLI.md](docs/CLI.md), [docs/MCP.md](docs/MCP.md), and [docs/TEAM_WORKFLOW.md](docs/TEAM_WORKFLOW.md) for full configuration and team governance details.
 
 ## License
 

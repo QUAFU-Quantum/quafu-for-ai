@@ -23,11 +23,12 @@ REQUIRED = ('description', 'description_zh', 'description_en', 'version', 'autho
 SKIP = ('__pycache__', '.pyc', '.DS_Store')
 
 DISPLAY_NAME = 'QUAFU'
-DESCRIPTION_ZH = ('让 AI 替你在 QUAFU 量子计算云平台上写并运行量子程序：网页授权登录，10 个内置经典算法，'
-                  '模拟器与超导量子真机，异步取结果，对比理想结果讲清噪声，生成可交互的结果网页。')
-DESCRIPTION_EN = ('Let your AI agent write and run quantum programs on the QUAFU quantum cloud - browser login, '
-                  '10 built-in algorithms, simulators and superconducting devices, async results, '
-                  'noise analysis and interactive result pages.')
+DESCRIPTION_ZH = ('QUAFU 量子计算云平台 AI 助手技能：覆盖最新 quafu-sdk 与 quafu-algorithms 全能力，'
+                  '自主按任务选算法与芯片、对比物理比特映射并重试，支持专用伊辛机、官网量子百科问答、'
+                  '排查故障用 gh 提 issue 以及离线交互结果网页。')
+DESCRIPTION_EN = ('Autonomous AI agent skill for the QUAFU quantum cloud - full quafu-sdk and quafu-algorithms '
+                  'support, Ising/QUBO, autonomous chip and qubit-layout optimization, website knowledge-base QA, '
+                  'gh issue workflow and offline interactive result pages.')
 
 
 def plugin_meta():

@@ -1,10 +1,10 @@
 {
   "name": "quafu",
-  "version": "1.0.0",
-  "description": "在 QUAFU 量子计算云平台上写并运行量子程序：网页登录、内置算法、异步取结果、分析与结果网页",
+  "version": "2.0.0",
+  "description": "QUAFU 量子计算云平台 AI 统一入口：覆盖 quafu-sdk 全功能、quafu-algorithms 算法库、自主选芯片与物理比特映射、quafu CLI、quafu-mcp、官网知识库问答与 gh 提 Issue 工作流",
   "author": { "name": "QUAFU-Quantum" },
-  "homepage": "https://github.com/QUAFU-Quantum/quafu-skill",
-  "repository": "https://github.com/QUAFU-Quantum/quafu-skill",
+  "homepage": "https://github.com/QUAFU-Quantum/quafu-for-ai",
+  "repository": "https://github.com/QUAFU-Quantum/quafu-for-ai",
   "license": "MIT",
-  "keywords": ["quantum", "quafu", "qasm", "量子计算"]
+  "keywords": ["quantum", "quafu", "qasm", "mcp", "cli", "qubo", "ising", "量子计算"]
 }

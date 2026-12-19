@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quafu-for-ai"
+version = "2.0.0"
+description = "Unified AI ecosystem for QUAFU quantum cloud: MCP Server, Agent Skill, CLI guide, and SDK-CLI-MCP-Skill parity workflow"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["quantum", "quantum-computing", "quafu", "mcp", "ai-agent", "skill", "cli"]
+dependencies = [
+    "quafu-sdk>=0.3.1",
+    "mcp>=2.0,<3",
+]
+
+[project.optional-dependencies]
+qiskit = ["quafu-sdk[qiskit]>=0.3.1"]
+dev = ["pytest>=8", "pytest-asyncio>=0.24"]
+
+[project.scripts]
+quafu-mcp = "quafu_mcp.__main__:main"
+
+[project.urls]
+Homepage = "https://quafu.com.cn"
+Documentation = "https://quafu.com.cn/docs/sdk"
+Repository = "https://github.com/QUAFU-Quantum/quafu-for-ai"
+Issues = "https://github.com/QUAFU-Quantum/quafu-for-ai/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
