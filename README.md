@@ -2,6 +2,8 @@
 
 [English](README.en.md)
 
+QUAFU for AI 为 **QuafuMind** 智能量子编程框架提供 AI 智能体接入工具。
+
 `QUAFU-Quantum/quafu-for-ai`（原 `quafu-skill`）是 [QUAFU 量子计算云平台](https://quafu.com.cn) 面向 AI Agent（Claude Code、Codex、OpenCode / Mimo Code、Cursor、WorkBuddy 等）的统一接入仓库。
 
 它以 **`quafu-sdk` 的统一操作层与能力清单（`capabilities.json`）** 为单一真相源，确保 **Python SDK ↔ `quafu` CLI ↔ `quafu-mcp` ↔ `skills/quafu` Skill** 四端能力完全对齐：
