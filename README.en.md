@@ -2,6 +2,8 @@
 
 [中文](README.md)
 
+QUAFU for AI connects AI agents to the **QuafuMind** quantum programming framework.
+
 `QUAFU-Quantum/quafu-for-ai` (formerly `quafu-skill`) is the unified AI agent ecosystem repository for the [QUAFU Quantum Computing Cloud Platform](https://quafu.com.cn).
 
 Driven by a single source of truth (`quafu-sdk`'s `capabilities.json` and shared `quafu.operations` layer), it guarantees 4-way parity across **Python SDK ↔ `quafu` CLI ↔ `quafu-mcp` ↔ `skills/quafu` Skill**:
